@@ -5,7 +5,7 @@
     <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
   </header>
   <div class="content">
-    {{ .Content }}
+    {{ partial "emoji.html" .Content }}
   </div>
   <footer class="letter-foot">
     <a class="back" href="{{ "/" | relURL }}">&larr; back to the stack</a>

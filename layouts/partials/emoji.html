@@ -1,0 +1,6 @@
+{{- /* Convert :name: codes to emoji using the map in hugo.toml [params.emoji] */ -}}
+{{- $s := . -}}
+{{- range $name, $char := site.Params.emoji -}}
+{{- $s = $s | replaceRE (printf ":%s:" $name) $char -}}
+{{- end -}}
+{{- $s | safeHTML -}}

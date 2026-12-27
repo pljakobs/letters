@@ -24,6 +24,18 @@ The letter itself...
 
 Commit and push to `main` — CI takes care of the rest.
 
+### Formatting
+
+Posts are CommonMark plus tables, strikethrough, task lists, footnotes,
+definition lists, and raw HTML. Two extras:
+
+- **Emoji**: write `:heart:`, `:coffee:`, `:rocket:` … — codes are converted
+  at build time. The available names are listed under `[params.emoji]` in
+  `hugo.toml`; add your own there. Unknown codes are left as-is.
+- **Code blocks**: fenced blocks with a language (`` ```python ``) are
+  syntax-highlighted with the monokai palette (`static/css/chroma.css`).
+  Regenerate with `hugo gen chromastyles --style=<name> > static/css/chroma.css`.
+
 ## Local development
 
 ```sh

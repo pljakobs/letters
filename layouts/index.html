@@ -11,7 +11,7 @@
     <div class="sheet-inner">
       <h2><a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a></h2>
       <time datetime="{{ $p.Date.Format "2006-01-02" }}">{{ $p.Date.Format "January 2, 2006" }}</time>
-      <div class="excerpt">{{ $p.Summary }}</div>
+      <div class="excerpt">{{ partial "emoji.html" $p.Summary }}</div>
       <a class="read" href="{{ $p.RelPermalink }}">Read the letter &rarr;</a>
     </div>
   </article>

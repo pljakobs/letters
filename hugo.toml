@@ -8,7 +8,69 @@ disableKinds = ['taxonomy', 'term', 'section', 'RSS']
 [params]
   author = 'Your Name'
 
+  # :name: codes converted to emoji at build time (see layouts/partials/emoji.html)
+  [params.emoji]
+  heart = "❤️"
+  smile = "😄"
+  laugh = "😂"
+  wink = "😉"
+  thumbsup = "👍"
+  thumbsdown = "👎"
+  clap = "👏"
+  wave = "👋"
+  pray = "🙏"
+  fire = "🔥"
+  star = "⭐"
+  sparkles = "✨"
+  rocket = "🚀"
+  eyes = "👀"
+  thinking = "🤔"
+  check = "✅"
+  cross = "❌"
+  warning = "⚠️"
+  bulb = "💡"
+  memo = "📝"
+  book = "📖"
+  coffee = "☕"
+  pizza = "🍕"
+  cat = "🐱"
+  dog = "🐶"
+  tree = "🌳"
+  flower = "🌸"
+  sun = "☀️"
+  moon = "🌙"
+  rainbow = "🌈"
+  ocean = "🌊"
+  mountain = "⛰️"
+  house = "🏠"
+  car = "🚗"
+  plane = "✈️"
+  bike = "🚲"
+  flag = "🏁"
+  trophy = "🏆"
+  target = "🎯"
+  gift = "🎁"
+  party = "🎉"
+  money = "💰"
+  chart = "📊"
+  calendar = "📅"
+  clock = "⏰"
+  lock = "🔒"
+  key = "🔑"
+  bug = "🐛"
+  wrench = "🔧"
+  hammer = "🔨"
+  package = "📦"
+  computer = "💻"
+  phone = "📱"
+  email = "✉️"
+  brain = "🧠"
+  muscle = "💪"
+
 [markup]
   [markup.goldmark]
     [markup.goldmark.renderer]
       unsafe = true
+  [markup.highlight]
+    style = 'monokai'
+    noClasses = false
