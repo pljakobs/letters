@@ -1,0 +1,28 @@
+[Unit]
+Description=Caddy Reverse Proxy Quadlet
+After=network-online.target
+
+[Container]
+Image=docker.io/library/caddy:2-alpine
+ContainerName=caddy
+PublishPort=80:80
+PublishPort=443:443
+
+# Same network as nginx/grafana so Caddy can reach nginx by name
+Network=monitoring.network
+
+# Config + blog content (host paths, :Z for SELinux relabeling)
+Volume=/home/pjakobs/caddy/Caddyfile:/etc/caddy/Caddyfile:Z
+Volume=/home/pjakobs/www/letters:/srv/letters:Z
+
+# Caddy state (certificates etc.) in named volumes
+Volume=caddy-data:/data
+Volume=caddy-config:/config
+
+Label=io.containers.autoupdate=image
+
+[Service]
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,19 @@
+# Caddy front door for Lightinator (runs as quadlet: deploy/caddy.container)
+#
+#   letters.mobileme.de  ->  static blog (rsync target from CI)
+#   lightinator.de       ->  existing nginx container (app, API, Grafana gate)
+#
+# Caddy terminates TLS automatically (Let's Encrypt) for both hostnames.
+# nginx no longer binds host ports; Caddy reaches it by container name on
+# the monitoring-stack network.
+
+letters.mobileme.de {
+    root * /srv/letters
+    encode gzip
+    file_server
+}
+
+lightinator.de, www.lightinator.de {
+    reverse_proxy nginx:80
+    # Caddy sets X-Forwarded-Proto/-For/-Host automatically
+}

@@ -57,3 +57,50 @@ The workflow in `.github/workflows/deploy.yml` builds with Hugo and rsyncs
 | `WEBSPACE_SSH_KEY` | Private key authorized on the webspace   |
 
 Also set `baseURL` in `hugo.toml` to the real domain before deploying.
+
+## Server deployment (Lightinator)
+
+A Caddy quadlet is the front door on ports 80/443 and routes by hostname:
+
+| Hostname | Served by |
+| --- | --- |
+| `letters.mobileme.de` | static blog from `/home/pjakobs/www/letters` (the CI rsync target) |
+| `lightinator.de`, `www.lightinator.de` | reverse proxy to the existing `nginx` container |
+
+Caddy terminates TLS automatically (Let's Encrypt); the nginx container no
+longer binds host ports and is reached by container name on the
+`monitoring-stack` network. Config files live in [deploy/](deploy/).
+
+CI secrets for this server:
+
+| Secret | Value |
+| --- | --- |
+| `WEBSPACE_HOST` | `lightinator.de` |
+| `WEBSPACE_USER` | `pjakobs` |
+| `WEBSPACE_PATH` | `/home/pjakobs/www/letters/` |
+| `WEBSPACE_SSH_KEY` | key authorized for pjakobs@lightinator.de |
+
+### One-time server setup
+
+```sh
+# 1. DNS: A record letters.mobileme.de -> 217.154.144.37 (required!)
+
+# 2. directories
+mkdir -p /home/pjakobs/www/letters /home/pjakobs/caddy
+
+# 3. install Caddyfile + quadlet
+cp deploy/Caddyfile /home/pjakobs/caddy/Caddyfile
+sudo cp deploy/caddy.container /etc/containers/systemd/caddy.container
+
+# 4. free ports 80/443: remove the two PublishPort= lines from
+#    /etc/containers/systemd/nginx.container
+
+# 5. switch over (brief nginx restart)
+sudo systemctl daemon-reload
+sudo systemctl restart nginx
+sudo systemctl start caddy
+
+# 6. once Caddy has issued certificates for both hostnames, retire the
+#    certbot webroot renewal for lightinator.de so the two don't fight:
+#    sudo rm /etc/letsencrypt/renewal/lightinator.de.conf
+```
