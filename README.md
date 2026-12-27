@@ -69,7 +69,7 @@ in summaries). Unknown codes are left as-is. Available names:
 > ✈️ plane · 🚲 bike · 🏁 flag · 🏆 trophy · 🎯 target · 🎁 gift · 🎉 party ·
 > 💰 money · 📊 chart · 📅 calendar · ⏰ clock · 🔒 lock · 🔑 key · 🐛 bug ·
 > 🔧 wrench · 🔨 hammer · 📦 package · 💻 computer · 📱 phone · ✉️ email ·
-> 🧠 brain · 💪 muscle
+> 🧠 brain · 💪 muscle · ⛵ sailboat
 
 Add your own under `[params.emoji]` in `hugo.toml`.
 

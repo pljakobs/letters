@@ -66,6 +66,7 @@ disableKinds = ['taxonomy', 'term', 'section', 'RSS']
   email = "✉️"
   brain = "🧠"
   muscle = "💪"
+  sailboat = "⛵"
 
 [markup]
   [markup.goldmark]
