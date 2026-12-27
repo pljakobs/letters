@@ -1,0 +1,14 @@
+baseURL = 'https://example.com/'
+locale = 'en-us'
+title = 'Letters'
+timeZone = 'Europe/Berlin'
+
+disableKinds = ['taxonomy', 'term', 'section', 'RSS']
+
+[params]
+  author = 'Your Name'
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true

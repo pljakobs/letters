@@ -1,0 +1,14 @@
+{{ define "main" }}
+<article class="letter">
+  <header class="letter-head">
+    <h1>{{ .Title }}</h1>
+    <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
+  </header>
+  <div class="content">
+    {{ .Content }}
+  </div>
+  <footer class="letter-foot">
+    <a class="back" href="{{ "/" | relURL }}">&larr; back to the stack</a>
+  </footer>
+</article>
+{{ end }}

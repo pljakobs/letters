@@ -1,0 +1,35 @@
+name: Build and deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Hugo
+        uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: '0.173.2'
+          extended: true
+
+      - name: Build
+        run: hugo --minify
+
+      - name: Deploy to webspace via rsync
+        env:
+          WEBSPACE_HOST: ${{ secrets.WEBSPACE_HOST }}
+          WEBSPACE_USER: ${{ secrets.WEBSPACE_USER }}
+          WEBSPACE_PATH: ${{ secrets.WEBSPACE_PATH }}
+          WEBSPACE_SSH_KEY: ${{ secrets.WEBSPACE_SSH_KEY }}
+        run: |
+          mkdir -p ~/.ssh
+          echo "$WEBSPACE_SSH_KEY" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          ssh-keyscan -H "$WEBSPACE_HOST" >> ~/.ssh/known_hosts
+          rsync -avz --delete public/ "$WEBSPACE_USER@$WEBSPACE_HOST:$WEBSPACE_PATH/"

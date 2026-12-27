@@ -1,0 +1,26 @@
+{{ define "main" }}
+<header class="masthead">
+  <h1>{{ .Site.Title }}</h1>
+  <p class="tagline">letters from {{ .Site.Params.author }}</p>
+</header>
+
+<div class="stack" id="stack" aria-label="Stack of letters, newest on top">
+  {{ $posts := where .Site.RegularPages "Section" "posts" }}
+  {{ range $i, $p := $posts }}
+  <article class="sheet{{ if eq $i 0 }} top{{ end }}" data-pos="{{ $i }}" style="--i: {{ $i }}">
+    <div class="sheet-inner">
+      <h2><a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a></h2>
+      <time datetime="{{ $p.Date.Format "2006-01-02" }}">{{ $p.Date.Format "January 2, 2006" }}</time>
+      <div class="excerpt">{{ $p.Summary }}</div>
+      <a class="read" href="{{ $p.RelPermalink }}">Read the letter &rarr;</a>
+    </div>
+  </article>
+  {{ end }}
+</div>
+
+<p class="hint" id="hint">click a letter underneath to pull it to the top</p>
+{{ end }}
+
+{{ define "scripts" }}
+<script src="{{ "js/stack.js" | relURL }}"></script>
+{{ end }}
