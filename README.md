@@ -24,17 +24,76 @@ The letter itself...
 
 Commit and push to `main` — CI takes care of the rest.
 
-### Formatting
+### Formatting reference
 
-Posts are CommonMark plus tables, strikethrough, task lists, footnotes,
-definition lists, and raw HTML. Two extras:
+#### Front matter
 
-- **Emoji**: write `:heart:`, `:coffee:`, `:rocket:` … — codes are converted
-  at build time. The available names are listed under `[params.emoji]` in
-  `hugo.toml`; add your own there. Unknown codes are left as-is.
-- **Code blocks**: fenced blocks with a language (`` ```python ``) are
-  syntax-highlighted with the monokai palette (`static/css/chroma.css`).
-  Regenerate with `hugo gen chromastyles --style=<name> > static/css/chroma.css`.
+| Field | Required | Meaning |
+| --- | --- | --- |
+| `title` | yes | Shown on the sheet and the letter page |
+| `date` | yes | Sorts the stack (newest on top) and is displayed |
+| `summary` | no | Teaser shown on the stack sheet; auto-generated from the first ~70 words if omitted |
+| `draft` | no | `true` keeps the post out of the build unless `hugo server -D` |
+
+#### Markdown
+
+CommonMark plus GitHub-flavored extras — everything below is verified to
+render:
+
+| Feature | Syntax |
+| --- | --- |
+| Headings | `# H1` … `###### H6` |
+| Bold / italic | `**bold**` / `*italic*` |
+| Strikethrough | `~~text~~` |
+| Inline code | `` `code` `` |
+| Links | `[text](https://example.com)` |
+| Images | `![alt](/img.jpg)` |
+| Lists | `- item` / `1. item` |
+| Task lists | `- [ ] open` / `- [x] done` |
+| Tables | `\| a \| b \|` with a `\|---\|---\|` header row |
+| Blockquotes | `> quoted text` |
+| Footnotes | `a claim[^1]` plus `[^1]: the note` at the bottom |
+| Definition lists | a term line, then `: the definition` on the next line |
+| Raw HTML | `<details>…</details>` etc. — allowed (`unsafe = true`) |
+
+#### Emoji
+
+Write `:name:` and it becomes an emoji at build time (works in the body and
+in summaries). Unknown codes are left as-is. Available names:
+
+> ❤️ heart · 😄 smile · 😂 laugh · 😉 wink · 👍 thumbsup · 👎 thumbsdown ·
+> 👏 clap · 👋 wave · 🙏 pray · 🔥 fire · ⭐ star · ✨ sparkles · 🚀 rocket ·
+> 👀 eyes · 🤔 thinking · ✅ check · ❌ cross · ⚠️ warning · 💡 bulb · 📝 memo ·
+> 📖 book · ☕ coffee · 🍕 pizza · 🐱 cat · 🐶 dog · 🌳 tree · 🌸 flower ·
+> ☀️ sun · 🌙 moon · 🌈 rainbow · 🌊 ocean · ⛰️ mountain · 🏠 house · 🚗 car ·
+> ✈️ plane · 🚲 bike · 🏁 flag · 🏆 trophy · 🎯 target · 🎁 gift · 🎉 party ·
+> 💰 money · 📊 chart · 📅 calendar · ⏰ clock · 🔒 lock · 🔑 key · 🐛 bug ·
+> 🔧 wrench · 🔨 hammer · 📦 package · 💻 computer · 📱 phone · ✉️ email ·
+> 🧠 brain · 💪 muscle
+
+Add your own under `[params.emoji]` in `hugo.toml`.
+
+#### Code blocks
+
+Fenced blocks with a language are syntax-highlighted (monokai palette):
+
+````markdown
+```python
+def hello(name):
+    return f"hi, {name}"
+```
+````
+
+Regenerate the palette with
+`hugo gen chromastyles --style=<name> > static/css/chroma.css`.
+
+#### Shortcodes
+
+Hugo's built-in shortcodes work too, e.g. images with captions:
+
+```markdown
+{{< figure src="/img.jpg" caption="A caption" >}}
+```
 
 ## Local development
 
