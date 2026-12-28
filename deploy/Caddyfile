@@ -13,7 +13,15 @@ letters.mobileme.de {
     file_server
 }
 
-lightinator.de, www.lightinator.de {
+# Explicit http:// + https:// blocks for lightinator.de: Caddy serves both
+# WITHOUT the automatic http->https redirect. The LED controllers' UIs call
+# plain http:// URLs, and browsers fail CORS preflights on redirects
+# (preflight fetches use redirect mode "error"), so the redirect must stay off.
+http://lightinator.de, http://www.lightinator.de {
+    reverse_proxy nginx:80
+}
+
+https://lightinator.de, https://www.lightinator.de {
     reverse_proxy nginx:80
     # Caddy sets X-Forwarded-Proto/-For/-Host automatically
 }
